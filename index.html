@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tem Nhãn: in tem giá và mã vạch từ Excel</title>
+<meta name="description" content="Nhập danh sách từ Excel, chọn khổ tem, in ngay tại nhà. Mã vạch EAN, Code 128 và QR vẽ sẵn, in tiếp được trên tờ tem dùng dở. Chạy trong trình duyệt, không gửi dữ liệu đi đâu.">
+<meta name="theme-color" content="#1f6f63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f6f63' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffd21a' d='M6 5h20a1 1 0 0 1 1 1v13l-8 8H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'/%3E%3Cpath fill='%23fff' d='M27 19h-7a1 1 0 0 0-1 1v7z'/%3E%3Cpath fill='%23e3201b' d='M9 9h2v11H9zM13 9h1v11h-1zM16 9h3v8h-3zM21 9h2v7h-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 13V3.5M6 7l4-4 4 4M3.5 12.5v4h13v-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 20 20"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.3 8.5v5M11.7 8.5v5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 20 20"><path d="M3.5 4v12M6.5 4v12M9 4v12M12.5 4v12M14.5 4v12M17 4v12"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 3.2l7.6 13.3H2.4zM10 8.2v4M10 14.2v.3"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol>
+  <symbol id="i-left" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#list">Tới danh sách hàng</a>
+
+<main class="app" id="app">
+  <section class="desk" id="desk" aria-label="Danh sách hàng">
+    <header class="mast">
+      <h1><svg class="mark" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path fill="#1f6f63" d="M4 3h26a2 2 0 0 1 2 2v17L22 32H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="#fff" d="M7 8h3v15H7zM12 8h1.500v15H12zM15.500 8h4v15h-4zM21.500 8h2v11h-2zM25.500 8h2v9h-2z"/><path fill="#bcd6cf" d="M32 22h-8a2 2 0 0 0-2 2v8z"/></svg>Tem Nhãn</h1>
+      <div class="menuwrap"><button type="button" class="btn" id="data-btn" aria-expanded="false" aria-controls="data-menu">Dữ liệu <svg width="20" height="20" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <div class="menu" id="data-menu" hidden>
+          <button type="button" id="backup">Sao lưu ra file</button>
+          <button type="button" id="restore">Khôi phục từ file sao lưu</button>
+          <button type="button" id="export">Tải danh sách ra Excel</button>
+          <button type="button" id="template">Tải file Excel mẫu để điền</button>
+          <button type="button" id="clear">Xóa hết, làm danh sách mới</button>
+        </div></div>
+    </header>
+    <div class="samplebar" id="samplebar" hidden><p><strong>Dữ liệu mẫu.</strong> Cứ bấm thử thoải mái.</p><button type="button" class="btn small" id="start-real">Xóa mẫu, làm tem của bạn</button></div>
+    <div class="tools">
+      <button type="button" class="btn solid" id="import"><svg width="20" height="20" aria-hidden="true"><use href="#i-up"/></svg>Nhập Excel, CSV</button>
+      <button type="button" class="btn" id="add"><svg width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>Thêm hàng</button>
+      <button type="button" class="btn" id="gen" hidden><svg width="20" height="20" aria-hidden="true"><use href="#i-code"/></svg><span id="gen-text"></span></button>
+      <input type="file" id="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt" hidden><input type="file" id="file-backup" accept=".json" hidden>
+    </div>
+    <p class="err" id="import-err" role="alert" hidden></p>
+    <div class="cols" aria-hidden="true"><span>Tên hàng<br>Mã</span><span>Giá bán<br>Giá gốc</span><span>Đơn vị<br>HSD, ghi chú</span><span>Số tem</span></div>
+    <div class="list" id="list" tabindex="-1"><div id="pad-top"></div><div id="rows"></div><div id="pad-bot"></div>
+      <button type="button" class="addrow" id="add2"><svg width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg>Thêm một mặt hàng</button></div>
+    <div class="deskfoot" id="deskfoot"><p id="issues" aria-live="polite"></p><button type="button" class="btn small" id="next-issue" hidden>Xem dòng kế</button></div>
+  </section>
+
+  <section class="mat" id="mat" aria-label="Tờ tem">
+    <div class="printer" id="printer">
+      <div class="keys">
+        <button type="button" class="key" data-panel="paper" aria-expanded="false" aria-controls="panel"><span>Giấy</span><b id="k-paper">A4, 21 tem</b></button>
+        <button type="button" class="key" data-panel="ink" aria-expanded="false" aria-controls="panel"><span>Mã và mực</span><b id="k-ink">Tự chọn, đủ màu</b></button>
+        <button type="button" class="key" data-panel="cal" aria-expanded="false" aria-controls="panel"><span>Căn máy in</span><b id="k-cal">Chưa căn</b></button>
+      </div>
+      <p class="sum" id="sum" aria-live="polite">24 tem, 2 tờ</p>
+      <button type="button" class="go" id="print-btn">In 24 tem</button>
+      <i class="mouth" aria-hidden="true"></i>
+    </div>
+    <div class="bench"><div class="work">
+    <div class="stage" id="stage"><div class="board" id="board"><div class="ruler" id="ruler" aria-hidden="true"></div><div class="feed" id="feed"><div class="under" id="under" aria-hidden="true"></div><div class="sheet" id="sheet"><div class="stock" id="stock" aria-hidden="true"></div><div class="inks" id="inks" aria-hidden="true"></div><div class="hits" id="hits" role="group" aria-label="Các ô tem"></div></div></div></div></div>
+    <div class="matfoot" id="matfoot">
+      <div class="usedbox" id="usedbox"><label for="used-n">Tờ dùng dở? Chạm vào tem đã bóc, hoặc gõ số tem đã dùng</label><input id="used-n" inputmode="numeric" autocomplete="off" maxlength="3"><button type="button" class="matbtn" id="used-clear">Tờ mới</button></div>
+      <div class="pager" id="pager"><button type="button" class="matbtn icon" id="prev" aria-label="Tờ trước"><svg width="20" height="20" aria-hidden="true"><use href="#i-left"/></svg></button><span id="pageno" aria-live="polite">Tờ 1 / 2</span><button type="button" class="matbtn icon" id="next" aria-label="Tờ sau"><svg width="20" height="20" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+      <div class="zoom"><button type="button" class="matbtn icon" id="zoom-out" aria-label="Thu nhỏ"><svg width="20" height="20" aria-hidden="true"><use href="#i-minus"/></svg></button><button type="button" class="matbtn icon" id="zoom-in" aria-label="Phóng to"><svg width="20" height="20" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+      <p class="howto" id="howto"></p>
+    </div>
+    </div>
+    <div class="rail" id="rail"><div class="designs" id="designs" role="radiogroup" aria-label="Mẫu tem"></div><p class="dropped" id="dropped"></p></div>
+    <aside class="panel" id="panel" hidden aria-label="Cài đặt in"></aside></div>
+  </section>
+</main>
+
+<div class="dock" id="dock">
+  <div class="seg" role="tablist" aria-label="Chuyển phần"><i id="segi" aria-hidden="true"></i><button type="button" role="tab" id="tab-desk" aria-controls="desk" aria-selected="true">Hàng</button><button type="button" role="tab" id="tab-mat" aria-controls="mat" aria-selected="false">Tờ tem</button></div>
+  <p id="dock-sum">24 tem, 2 tờ</p>
+  <button type="button" class="go" id="dock-print">In</button>
+</div>
+
+<dialog class="sheetdlg" id="mapdlg" aria-labelledby="map-title"></dialog>
+<div class="drop" id="drop" hidden><p>Thả file Excel hoặc CSV vào đây</p></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<style id="page-css"></style>
+<noscript><p class="noscript">Công cụ này cần JavaScript để chạy. Hãy bật JavaScript rồi tải lại trang.</p></noscript>
+
+<script src="lib/motion.js"></script>
+<script src="lib/qrcode-generator.js"></script>
+<script src="lib/vietqr.js"></script>
+<script src="lib/xlsx-lite.js"></script>
+<script src="lib/metrics.js"></script>
+<script src="barcode.js"></script>
+<script src="core.js"></script>
+<script src="labels.js"></script>
+<script src="peel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
