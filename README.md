@@ -2,6 +2,8 @@
 
 Nhập danh sách từ Excel, in ra những tờ tem giá và mã vạch ngay trên máy in ở nhà.
 
+![Danh sách hàng mẫu và tờ tem A4](docs/man-hinh.jpg)
+
 ## Làm được gì
 
 - **Nhập Excel hoặc CSV, dán từ Excel, hoặc gõ tay.** Các cột tên, giá bán, giá gốc, mã, đơn vị, số lượng tem, hạn dùng được đoán sẵn. Đoán sai thì chọn lại. Cột giá vốn không được đoán thành giá bán.
